@@ -34,3 +34,8 @@ jobs:
 
       - name: Homework 9 — REST API
         run: mvn -B test -Phw9-all-tests
+
+      # Experiment: hw2 is the simplest UI homework, and GitHub runners already
+      # have Chrome plus a matching chromedriver on PATH.
+      - name: Homework 2 — UI smoke
+        run: mvn -B test -Phw2-all-tests
