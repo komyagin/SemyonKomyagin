@@ -4,6 +4,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import java.time.Duration;
 
 import java.util.List;
 
@@ -15,7 +16,7 @@ public abstract class AbstractPageComposite {
 
     protected AbstractPageComposite(WebDriver driver) {
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, WAIT_TIMEOUT_SECONDS);
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(WAIT_TIMEOUT_SECONDS));
         PageFactory.initElements(driver, this);
     }
 

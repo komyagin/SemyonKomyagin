@@ -4,7 +4,6 @@ import io.cucumber.testng.AbstractTestNGCucumberTests;
 import io.cucumber.testng.CucumberOptions;
 
 @CucumberOptions(
-        strict = true,
         features = "src/test/resources/features/hw6",
         glue = "hw6"
 )

@@ -28,7 +28,7 @@ public class YandexSpellerSteps {
 
     private Response createYandexSpellerService(String value, Map<String, Object> params, String... lines) {
         return new YandexSpellerService()
-                .getResponse(YandexSpellerUri.MANY_TEXTS.getValue(), params, lines);
+                .getResponse(value, params, lines);
     }
 
 }

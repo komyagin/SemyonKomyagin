@@ -1,8 +1,9 @@
 package hw6.pages.utils;
 
-import io.github.bonigarcia.wdm.WebDriverManager;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+import java.time.Duration;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 public enum WebDriverSingleton {
@@ -14,9 +15,12 @@ public enum WebDriverSingleton {
 
     public void createdDriver(String browserName) {
         if ("CHROME".equalsIgnoreCase(browserName)) {
-            WebDriverManager.chromedriver().setup();
-            driver = new ChromeDriver();
-            wait = new WebDriverWait(driver, 10);
+            ChromeOptions options = new ChromeOptions();
+            options.addArguments("--headless");
+            options.addArguments("--no-sandbox");
+            options.addArguments("--disable-dev-shm-usage");
+            driver = new ChromeDriver(options);
+            wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         }
     }
 

@@ -2,9 +2,9 @@ package hw5.test;
 
 import hw5.utils.Properties;
 import hw5.utils.WebDriverSingleton;
-import io.github.bonigarcia.wdm.WebDriverManager;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import java.time.Duration;
 import org.testng.annotations.*;
 
 
@@ -15,16 +15,11 @@ public class BaseTest {
     protected WebDriver driver;
     protected WebDriverWait wait;
 
-    @BeforeSuite
-    public void suiteSetUp() {
-        WebDriverManager.chromedriver().setup();
-    }
-
     @BeforeMethod
     public void start() {
         driver = WebDriverSingleton.INSTANCE.getDriver();
         driver.manage().window().maximize();
-        wait = new WebDriverWait(driver, 5);
+        wait = new WebDriverWait(driver, Duration.ofSeconds(5));
     }
 
 

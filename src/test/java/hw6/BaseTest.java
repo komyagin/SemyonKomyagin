@@ -4,6 +4,7 @@ import hw6.pages.utils.WebDriverSingleton;
 import hw6.utils.Properties;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import java.time.Duration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.testng.annotations.AfterMethod;
@@ -24,7 +25,7 @@ public class BaseTest {
     @BeforeMethod
     public void start() {
         driver = WebDriverSingleton.INSTANCE.getDriver();
-        wait = new WebDriverWait(driver, 5);
+        wait = new WebDriverWait(driver, Duration.ofSeconds(5));
     }
 
 

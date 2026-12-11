@@ -1,0 +1,36 @@
+name: Build and deterministic tests
+
+on:
+  pull_request:
+    branches:
+      - master
+    types: [ opened, reopened, synchronize ]
+  push:
+    branches:
+      - master
+
+jobs:
+  build:
+    name: Compile and run browser-free homeworks
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Compile
+        run: mvn -B clean test-compile
+
+      # hw1 (calculator jar) and hw9 (REST API) need no browser, so they are
+      # stable enough to gate every change. UI homeworks run locally.
+      - name: Homework 1 — calculator
+        run: mvn -B test -Phw1-all-tests
+
+      - name: Homework 9 — REST API
+        run: mvn -B test -Phw9-all-tests

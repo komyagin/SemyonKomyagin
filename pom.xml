@@ -13,65 +13,58 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
-        <java.source.version>1.8</java.source.version>
-        <java.target.version>1.8</java.target.version>
+        <maven.compiler.release>17</maven.compiler.release>
 
-        <testng.version>7.1.0</testng.version>
-        <assertj.version>3.14.0</assertj.version>
+        <maven-compiler-plugin.version>3.14.0</maven-compiler-plugin.version>
+        <!-- 3.6+ removed suiteXmlFiles; homework selection is built on suite XML per profile -->
+        <maven-surefire-plugin.version>3.5.6</maven-surefire-plugin.version>
+        <allure-maven-plugin.version>2.32.0</allure-maven-plugin.version>
 
-        <maven-compiler-plugin.version>3.8.1</maven-compiler-plugin.version>
-        <maven-surefire-plugin.version>2.22.2</maven-surefire-plugin.version>
-        <allure-maven-plugin.version>2.10.0</allure-maven-plugin.version>
-        <aspectjweaver.version>1.8.10</aspectjweaver.version>
+        <testng.version>7.11.0</testng.version>
+        <assertj.version>3.27.7</assertj.version>
 
         <calculator.version>1.0</calculator.version>
 
-        <seleniumhq.version>3.141.59</seleniumhq.version>
-        <webdrivermanager.version>3.8.1</webdrivermanager.version>
+        <!-- JDI Light 1.4.4 references org.openqa.selenium.opera.OperaOptions,
+             removed in Selenium 4.11; 4.10.x is the last compatible line -->
+        <seleniumhq.version>4.10.0</seleniumhq.version>
 
-        <allure.version>2.13.2</allure.version>
-        <aspectj.version>1.8.10</aspectj.version>
+        <allure.version>2.29.1</allure.version>
+        <aspectj.version>1.9.24</aspectj.version>
 
-        <cucumber.version>5.6.0</cucumber.version>
+        <cucumber.version>7.22.1</cucumber.version>
 
-        <jdi.version>RELEASE</jdi.version>
-        <lombok.vesrion>1.18.12</lombok.vesrion>
-        <guava.version>24.1.1</guava.version>
+        <jdi.version>1.4.4</jdi.version>
+        <lombok.version>1.18.38</lombok.version>
 
-        <restassured.version>4.2.0</restassured.version>
-        <gson.version>2.8.6</gson.version>
+        <restassured.version>5.5.2</restassured.version>
+        <gson.version>2.13.1</gson.version>
 
-        <logback.version>1.2.3</logback.version>
-        <slf4j.version>1.7.25</slf4j.version>
+        <logback.version>1.5.18</logback.version>
+        <slf4j.version>2.0.17</slf4j.version>
 
         <driver>chrome</driver>
         <domain>https://jdi-testing.github.io/jdi-light/</domain>
+
+        <!-- `mvn test` without -P runs the calculator exercise: no browser, no network -->
+        <suite.xml>${project.basedir}/src/test/resources/suites/hw1/allTests.xml</suite.xml>
     </properties>
 
     <profiles>
         <profile>
             <id>hw1-all-tests</id>
-            <activation>
-                <activeByDefault>false</activeByDefault>
-            </activation>
             <properties>
                 <suite.xml>${project.basedir}/src/test/resources/suites/hw1/allTests.xml</suite.xml>
             </properties>
         </profile>
         <profile>
             <id>hw1-addition-and-subtraction</id>
-            <activation>
-                <activeByDefault>false</activeByDefault>
-            </activation>
             <properties>
                 <suite.xml>${project.basedir}/src/test/resources/suites/hw1/additionAndSubtractionTests.xml</suite.xml>
             </properties>
         </profile>
         <profile>
             <id>hw1-multiplication-and-division</id>
-            <activation>
-                <activeByDefault>false</activeByDefault>
-            </activation>
             <properties>
                 <suite.xml>${project.basedir}/src/test/resources/suites/hw1/multiplicationAndDivisionTests.xml
                 </suite.xml>
@@ -79,117 +72,78 @@
         </profile>
         <profile>
             <id>hw2-all-tests</id>
-            <activation>
-                <activeByDefault>false</activeByDefault>
-            </activation>
             <properties>
                 <suite.xml>${project.basedir}/src/test/resources/suites/hw2/allTests.xml</suite.xml>
             </properties>
         </profile>
         <profile>
             <id>hw2-exercise1</id>
-            <activation>
-                <activeByDefault>false</activeByDefault>
-            </activation>
             <properties>
                 <suite.xml>${project.basedir}/src/test/resources/suites/hw2/exercise1.xml</suite.xml>
             </properties>
         </profile>
         <profile>
             <id>hw2-exercise2</id>
-            <activation>
-                <activeByDefault>false</activeByDefault>
-            </activation>
             <properties>
                 <suite.xml>${project.basedir}/src/test/resources/suites/hw2/exercise2.xml</suite.xml>
             </properties>
         </profile>
         <profile>
             <id>hw3-all-tests</id>
-            <activation>
-                <activeByDefault>false</activeByDefault>
-            </activation>
             <properties>
                 <suite.xml>${project.basedir}/src/test/resources/suites/hw3/allTests.xml</suite.xml>
             </properties>
         </profile>
         <profile>
             <id>hw3-exercise1</id>
-            <activation>
-                <activeByDefault>false</activeByDefault>
-            </activation>
             <properties>
                 <suite.xml>${project.basedir}/src/test/resources/suites/hw3/exercise1.xml</suite.xml>
             </properties>
         </profile>
         <profile>
             <id>hw3-exercise2</id>
-            <activation>
-                <activeByDefault>false</activeByDefault>
-            </activation>
             <properties>
                 <suite.xml>${project.basedir}/src/test/resources/suites/hw3/exercise2.xml</suite.xml>
             </properties>
         </profile>
         <profile>
             <id>hw4-all-tests</id>
-            <activation>
-                <activeByDefault>false</activeByDefault>
-            </activation>
             <properties>
                 <suite.xml>${project.basedir}/src/test/resources/suites/hw4/allTests.xml</suite.xml>
             </properties>
         </profile>
         <profile>
             <id>hw4-exercise1</id>
-            <activation>
-                <activeByDefault>false</activeByDefault>
-            </activation>
             <properties>
                 <suite.xml>${project.basedir}/src/test/resources/suites/hw4/exercise1.xml</suite.xml>
             </properties>
         </profile>
         <profile>
             <id>hw4-exercise2</id>
-            <activation>
-                <activeByDefault>false</activeByDefault>
-            </activation>
             <properties>
                 <suite.xml>${project.basedir}/src/test/resources/suites/hw4/exercise2.xml</suite.xml>
             </properties>
         </profile>
         <profile>
             <id>hw5-all-tests</id>
-            <activation>
-                <activeByDefault>false</activeByDefault>
-            </activation>
             <properties>
                 <suite.xml>${project.basedir}/src/test/resources/suites/hw5/allTests.xml</suite.xml>
             </properties>
         </profile>
         <profile>
             <id>hw6-all-tests</id>
-            <activation>
-                <activeByDefault>false</activeByDefault>
-            </activation>
             <properties>
                 <suite.xml>${project.basedir}/src/test/resources/suites/hw6/allTests.xml</suite.xml>
             </properties>
         </profile>
         <profile>
             <id>hw7-all-tests</id>
-            <activation>
-                <activeByDefault>false</activeByDefault>
-            </activation>
             <properties>
                 <suite.xml>${project.basedir}/src/test/resources/suites/hw7/allTests.xml</suite.xml>
             </properties>
         </profile>
         <profile>
             <id>hw9-all-tests</id>
-            <activation>
-                <activeByDefault>false</activeByDefault>
-            </activation>
             <properties>
                 <suite.xml>${project.basedir}/src/test/resources/suites/hw9/allTests.xml</suite.xml>
             </properties>
@@ -210,14 +164,9 @@
             <version>${jdi.version}</version>
         </dependency>
         <dependency>
-            <groupId>com.google.guava</groupId>
-            <artifactId>guava</artifactId>
-            <version>${guava.version}</version>
-        </dependency>
-        <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
-            <version>${lombok.vesrion}</version>
+            <version>${lombok.version}</version>
         </dependency>
         <dependency>
             <groupId>org.testng</groupId>
@@ -245,11 +194,15 @@
             <artifactId>selenium-java</artifactId>
             <version>${seleniumhq.version}</version>
         </dependency>
-<!--        <dependency>
-            <groupId>io.github.bonigarcia</groupId>
-            <artifactId>webdrivermanager</artifactId>
-            <version>${webdrivermanager.version}</version>
-        </dependency>-->
+        <!-- JDI Light 1.4.4 (hw4, hw7) instantiates org.openqa.selenium.opera.OperaOptions
+             when its settings initialize. The artifact that carried it was dropped after
+             Selenium 4.4.0; adding only this jar keeps JDI working on modern Selenium.
+             OperaDriver itself is never loaded. -->
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-opera-driver</artifactId>
+            <version>4.4.0</version>
+        </dependency>
         <dependency>
             <groupId>io.qameta.allure</groupId>
             <artifactId>allure-testng</artifactId>
@@ -287,11 +240,21 @@
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-resources-plugin</artifactId>
+                <version>3.3.1</version>
+                <configuration>
+                    <!-- calculator-1.0.jar lives in test resources; filtering must not touch binaries -->
+                    <nonFilteredFileExtensions>
+                        <nonFilteredFileExtension>jar</nonFilteredFileExtension>
+                    </nonFilteredFileExtensions>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>${maven-compiler-plugin.version}</version>
                 <configuration>
-                    <source>${java.source.version}</source>
-                    <target>${java.target.version}</target>
+                    <release>${maven.compiler.release}</release>
                     <encoding>UTF-8</encoding>
                 </configuration>
             </plugin>
@@ -301,7 +264,7 @@
                 <version>${maven-surefire-plugin.version}</version>
                 <configuration>
                     <suiteXmlFiles>
-                        <xmlFile>${suite.xml}</xmlFile>
+                        <suiteXmlFile>${suite.xml}</suiteXmlFile>
                     </suiteXmlFiles>
                     <argLine>
                         -javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"
