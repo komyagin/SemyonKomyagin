@@ -1,4 +1,4 @@
-name: Build and deterministic tests
+name: Build and tests
 
 on:
   pull_request:
@@ -11,7 +11,7 @@ on:
 
 jobs:
   build:
-    name: Compile and run browser-free homeworks
+    name: Compile and run the stable suites
     runs-on: ubuntu-latest
 
     steps:
@@ -27,10 +27,16 @@ jobs:
       - name: Compile
         run: mvn -B clean test-compile
 
-      # hw1 (calculator jar) and hw9 (REST API) need no browser, so they are
-      # stable enough to gate every change. UI homeworks run locally.
+      # hw1 (calculator jar) and hw9 (REST API) need no browser at all.
       - name: Homework 1 — calculator
         run: mvn -B test -Phw1-all-tests
 
       - name: Homework 9 — REST API
         run: mvn -B test -Phw9-all-tests
+
+      # hw2 is the one UI homework stable enough to gate changes: it runs headless
+      # Chrome, and the runners ship a browser plus a matching chromedriver. The
+      # heavier UI homeworks (3-7) exercise a lot more of the demo site and are
+      # run locally.
+      - name: Homework 2 — UI
+        run: mvn -B test -Phw2-all-tests
