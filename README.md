@@ -28,8 +28,10 @@ Chrome; hw9 hits the live [Yandex Speller][speller] API.
 ## Running
 
 Requirements: JDK 17+, Chrome. The driver binary is resolved by Selenium
-Manager (bundled with Selenium); pass `-Dwebdriver.chrome.driver=<path>` to
-override.
+Manager (bundled with Selenium). hw4 and hw7 run on JDI Light, which reads
+`webdriver.chrome.driver` itself rather than going through Selenium, so those
+two profiles need the path explicitly:
+`mvn test -Phw7-all-tests -Dwebdriver.chrome.driver=<path>`.
 
 ```bash
 mvn test                       # hw1 — calculator, no browser, no network
