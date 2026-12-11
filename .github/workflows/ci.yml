@@ -40,3 +40,8 @@ jobs:
       # run locally.
       - name: Homework 2 — UI
         run: mvn -B test -Phw2-all-tests
+
+      # JDI Light (hw4, hw7) resolves its driver through webdriver.chrome.driver
+      # instead of Selenium Manager, so the runner's chromedriver is passed in.
+      - name: Homework 7 — JDI Light
+        run: mvn -B test -Phw7-all-tests -Dwebdriver.chrome.driver=$(which chromedriver)
