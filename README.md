@@ -28,10 +28,20 @@ Chrome; hw9 hits the live [Yandex Speller][speller] API.
 ## Running
 
 Requirements: JDK 17+, Chrome. The driver binary is resolved by Selenium
-Manager (bundled with Selenium). hw4 and hw7 run on JDI Light, which reads
-`webdriver.chrome.driver` itself rather than going through Selenium, so those
-two profiles need the path explicitly:
-`mvn test -Phw7-all-tests -Dwebdriver.chrome.driver=<path>`.
+Manager (bundled with Selenium).
+
+One homework does not run today. hw7 is built on JDI Light 1.4.4, which
+acquires its driver through the WebDriverManager it ships with (5.0.3); that
+version asks `chromedriver.storage.googleapis.com/LATEST_RELEASE_*`, an endpoint
+retired along with old Chrome, so every attempt 404s and the suite dies in
+setUp with `Can't get WebDriver: chrome`. What does not fix it: pointing
+`webdriver.chrome.driver` at a local binary (JDI does not consult it here),
+setting JDI's own `driver.path`, or putting a current WebDriverManager on the
+classpath (JDI 1.4.4 is compiled against the 5.0.3 API). JDI 1.6 would fix the
+driver problem but does not initialize these page objects — see
+[komyagin/TestJobs#18](https://github.com/komyagin/TestJobs/pull/18). So hw7 is
+a record of how the framework was used in 2020, not a runnable suite; CI gates
+hw1, hw9 and hw2 instead.
 
 ```bash
 mvn test                       # hw1 — calculator, no browser, no network
