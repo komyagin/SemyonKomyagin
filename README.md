@@ -43,7 +43,9 @@ Profiles: `hw1-all-tests`, `hw1-addition-and-subtraction`,
 `hw4-all-tests`, `hw4-exercise1`, `hw4-exercise2`, `hw5-all-tests`,
 `hw6-all-tests`, `hw7-all-tests`, `hw9-all-tests`.
 
-CI runs the two homeworks that don't depend on a browser: hw1 and hw9.
+CI compiles everything and runs the three suites that hold up on a shared runner:
+hw1, hw9, and hw2 (headless Chrome, which GitHub runners already ship). The
+heavier UI homeworks exercise a lot more of the demo site and are run locally.
 
 ## Tech notes
 
