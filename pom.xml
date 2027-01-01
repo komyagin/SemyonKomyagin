@@ -29,7 +29,7 @@
              removed in Selenium 4.11; 4.10.x is the last compatible line -->
         <seleniumhq.version>4.10.0</seleniumhq.version>
 
-        <allure.version>2.29.1</allure.version>
+        <allure.version>3.2.0</allure.version>
         <aspectj.version>1.9.24</aspectj.version>
 
         <cucumber.version>7.22.1</cucumber.version>
