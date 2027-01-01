@@ -241,7 +241,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-resources-plugin</artifactId>
-                <version>3.3.1</version>
+                <version>3.5.0</version>
                 <configuration>
                     <!-- calculator-1.0.jar lives in test resources; filtering must not touch binaries -->
                     <nonFilteredFileExtensions>
