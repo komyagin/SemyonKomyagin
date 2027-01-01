@@ -30,7 +30,7 @@
         <seleniumhq.version>4.10.0</seleniumhq.version>
 
         <allure.version>2.29.1</allure.version>
-        <aspectj.version>1.9.24</aspectj.version>
+        <aspectj.version>1.9.27</aspectj.version>
 
         <cucumber.version>7.22.1</cucumber.version>
 
