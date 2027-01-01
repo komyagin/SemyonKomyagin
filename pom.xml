@@ -27,7 +27,7 @@
 
         <!-- JDI Light 1.4.4 references org.openqa.selenium.opera.OperaOptions,
              removed in Selenium 4.11; 4.10.x is the last compatible line -->
-        <seleniumhq.version>4.10.0</seleniumhq.version>
+        <seleniumhq.version>4.55.0</seleniumhq.version>
 
         <allure.version>2.29.1</allure.version>
         <aspectj.version>1.9.24</aspectj.version>
