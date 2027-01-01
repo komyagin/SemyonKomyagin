@@ -35,7 +35,7 @@
         <cucumber.version>7.22.1</cucumber.version>
 
         <jdi.version>1.4.4</jdi.version>
-        <lombok.version>1.18.38</lombok.version>
+        <lombok.version>1.18.48</lombok.version>
 
         <restassured.version>5.5.2</restassured.version>
         <gson.version>2.13.1</gson.version>
